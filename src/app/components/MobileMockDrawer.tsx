@@ -96,7 +96,7 @@ export default function MobileMockDrawer() {
               <div className="bg-[#f8fafc] rounded-[3.2rem] h-[620px] overflow-hidden relative flex flex-col ring-1 ring-white/10">
 
                 {/* Dynamic Island / Notch */}
-                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-black rounded-full z-30 flex items-center justify-center">
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-dashboard-primary rounded-full z-30 flex items-center justify-center shadow-sm">
                   <div className="w-1.5 h-1.5 bg-blue-900/40 rounded-full ml-12" />
                 </div>
 
@@ -224,7 +224,7 @@ export default function MobileMockDrawer() {
                   onClick={() => {
                     addNotification("State Bank of India", "Omnichannel Nudge sent successfully.");
                   }}
-                  className="w-full h-16 rounded-[24px] bg-slate-900 hover:bg-black text-white text-sm font-extrabold uppercase tracking-widest gap-3 shadow-xl shadow-slate-900/10 active:scale-95 transition-all"
+                  className="w-full h-16 rounded-[24px] bg-dashboard-primary hover:bg-dashboard-primary-dark text-white text-sm font-extrabold uppercase tracking-widest gap-3 shadow-xl shadow-dashboard-primary/25 active:scale-95 transition-all"
                 >
                   <Send className="w-4 h-4" /> Nudge Everywhere
                 </Button>

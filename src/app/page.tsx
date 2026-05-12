@@ -67,6 +67,7 @@ function HomeContent() {
       }
       const journeyUi = {
         ntbRmConversational: journeyType === "ntb" && inviteEntry === "rm-portal",
+        ntbFinAgentEmployeeChat: journeyType === "ntb" && inviteEntry === "employee-finagent-chat",
       };
       if (journeyType) {
         startJourney(journeyType as JourneyType, merged as Record<string, any>, startStepId, undefined, journeyUi);

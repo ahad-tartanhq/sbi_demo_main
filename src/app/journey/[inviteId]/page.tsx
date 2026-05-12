@@ -115,6 +115,7 @@ export default function JourneyInvitePage() {
 
       const journeyUi = {
         ntbRmConversational: invite.journeyType === "ntb" && invite.inviteEntry === "rm-portal",
+        ntbFinAgentEmployeeChat: invite.journeyType === "ntb" && invite.inviteEntry === "employee-finagent-chat",
       };
       startJourney(invite.journeyType, prefilled, invite.startStepId, loanBundle, journeyUi);
     } catch {

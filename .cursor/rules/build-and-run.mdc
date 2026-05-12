@@ -1,14 +1,24 @@
 ---
-description: Always build then run when starting the app
+description: Always rebuild then run on port 3000; do this after every code change
 alwaysApply: true
 ---
 
-# Build and run
+# Build, run, and redeploy after changes
 
-When the user asks to run, build, start, or "build and run" the app:
+## Starting the app (user asks to run/build/start)
 
 - **Always use port 3000.** Do not start the app on other ports (3001, 3005, 3010, etc.). If port 3000 is in use, kill the process on 3000 first (e.g. `lsof -ti :3000 | xargs kill -9`), then start.
 - Use **`npm start`** as the default command. It runs `npm run build && next start`, so the app is always built for production and then started on port 3000.
-- To start without rebuilding (e.g. after a previous build), use `npm run start:server` (also on port 3000).
+- To **rebuild and replace** whatever is already on 3000 in one shot, use **`npm run rebuild:deploy`** (frees port 3000 then runs `npm start`).
+- To start without rebuilding (only if the user explicitly wants a quicker restart after an identical build), use **`npm run start:server`** (also on port 3000).
 
-Do not run only `next start` or only `next build` when the intent is to run the app; use `npm start` so build happens automatically.
+Do not run only `next start` or only `next build` when the intent is to run the app; use **`npm start`** so the build happens automatically.
+
+## After every agent code change
+
+Whenever you **finish making code changes** that affect how the app runs or displays (including UI, journeys, configs, dependencies):
+
+1. **Rebuild and redeploy locally on the same port (3000):** free port 3000 if needed, then run **`npm start`** (or **`npm run rebuild:deploy`**).
+2. Prefer **`rebuild:deploy`** when replacing an already-running server so the user always gets a fresh build on **3000** without manual kill steps.
+
+Do not change ports between restarts unless the user asks. If the user asked to restart or verify the app after your edits, treating that as mandatory **rebuild then deploy on 3000** is correct.

@@ -225,8 +225,8 @@ export default function AgentLayout({ children }: { children: React.ReactNode })
 
                                 <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[2.8rem] bg-white">
                                     <div className="absolute left-1/2 top-2 z-50 -translate-x-1/2">
-                                        <div className="flex h-[28px] w-[100px] items-center justify-end gap-2 rounded-full bg-black pr-3">
-                                            <div className="flex h-4 w-4 items-center justify-center rounded-full bg-[#0a0a0a] ring-1 ring-white/10">
+                                        <div className="flex h-[28px] w-[100px] items-center justify-end gap-2 rounded-full bg-dashboard-primary pr-3">
+                                            <div className="flex h-4 w-4 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30">
                                                 <div className="h-1.5 w-1.5 rounded-full bg-blue-900/40 blur-[1px]" />
                                             </div>
                                         </div>

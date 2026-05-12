@@ -620,8 +620,8 @@ export function DashboardPageContent<TEmployee extends Employee = Employee, TSta
                             </select>
                         </div>
                         <p className="text-sm text-[#9CA3AF] mb-3">Last synced: {(lastHrSyncAt || getSyncTimestamp()) ? new Date(lastHrSyncAt || getSyncTimestamp() || "").toLocaleString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "Never"}</p>
-                        <div className="bg-white border border-[#E5E7EB] rounded-xl shadow-sm overflow-hidden flex flex-col min-h-0">
-                            <div className="overflow-x-auto overflow-y-auto max-h-[70vh] min-h-0">
+                        <div className="bg-white border border-[#E5E7EB] rounded-xl shadow-sm overflow-hidden flex flex-col">
+                            <div className="overflow-x-auto">
                                 <table className="w-full text-sm border-collapse min-w-[900px]">
                                     <thead className="bg-[#F9FAFB] sticky top-0 z-10"><tr className="border-b border-[#E5E7EB]">
                                         <HeaderCell label="Employee" /><HeaderCell label="Department" /><HeaderCell label="Salary" /><HeaderCell label="Band" /><HeaderCell label="Tenure" /><HeaderCell label="Fin. Score" /><HeaderCell label="Products" /><HeaderCell label="Corporate Account" /><th className="px-5 py-4 text-left font-semibold text-[#374151] text-xs uppercase tracking-wide">Actions</th>
@@ -852,12 +852,12 @@ export function DashboardPageContent<TEmployee extends Employee = Employee, TSta
                                 </div>
                             </div>
 
-                            <div className="bg-white border border-[#E5E7EB] rounded-xl shadow-sm overflow-hidden flex flex-col min-h-0">
+                            <div className="bg-white border border-[#E5E7EB] rounded-xl shadow-sm overflow-hidden flex flex-col">
                                 <div className="px-5 py-4 border-b border-[#E5E7EB] bg-[#F9FAFB]">
                                     <h2 className="text-sm font-semibold text-[#111827]">Account details (State Bank of India product penetration)</h2>
                                     <p className="text-xs text-[#6B7280] mt-0.5">Employees with salary accounts — Savings, Current, Fixed Deposit, Recurring Deposit</p>
                                 </div>
-                                <div className="overflow-x-auto overflow-y-auto max-h-[70vh] min-h-0">
+                                <div className="overflow-x-auto">
                                     <table className="w-full text-sm border-collapse min-w-[800px]">
                                         <thead className="bg-[#F9FAFB] sticky top-0 z-10">
                                             <tr className="border-b border-[#E5E7EB]">
@@ -1131,7 +1131,7 @@ export function DashboardPageContent<TEmployee extends Employee = Employee, TSta
                     </button>
                 )}
             </div>
-            <div className="flex-1 flex flex-col min-h-0">
+            <div className="flex flex-col min-h-0 w-full">
                 <h2 className="text-base font-bold text-[#111827] mb-4">{activeTab === "accountOpened" ? "Accounts Opened" : activeTab === "analytics" ? "Salary account analytics" : "Employee Directory"} <span className="ml-2 text-sm font-normal text-[#6B7280]">({activeTab === "analytics" ? analyticsList.length : currentList.length} employee{(activeTab === "analytics" ? analyticsList.length : currentList.length) !== 1 ? "s" : ""})</span></h2>
                 {activeTab === "analytics" ? (() => {
                     const list = analyticsList;
@@ -1456,7 +1456,7 @@ export function DashboardPageContent<TEmployee extends Employee = Employee, TSta
                         </div>
                     );
                 })() : (
-                <div className="bg-white border border-[#E5E7EB] rounded-xl shadow-sm flex-1 flex flex-col overflow-hidden">
+                <div className="bg-white border border-[#E5E7EB] rounded-xl shadow-sm flex flex-col">
                     <div className="flex justify-between items-center px-5 py-4 border-b border-[#E5E7EB]">
                         <div className="flex items-center bg-[#F9FAFB] border border-[#E5E7EB] rounded-lg px-3 h-10 w-80 focus-within:ring-2 focus-within:ring-dashboard-primary/20 focus-within:border-dashboard-primary transition-all">
                             <Search className="w-4 h-4 text-[#9CA3AF]" />
@@ -1468,7 +1468,7 @@ export function DashboardPageContent<TEmployee extends Employee = Employee, TSta
                             <button className="h-10 px-4 bg-dashboard-primary text-white font-medium text-sm rounded-lg hover:bg-dashboard-primary-dark transition-colors flex items-center gap-2 shadow-sm"><Download className="w-4 h-4" /> Download CSV</button>
                         </div>
                     </div>
-                    <div className="flex-1 overflow-x-auto overflow-y-auto min-h-0 max-h-[70vh]">
+                    <div className="overflow-x-auto">
                         <table className="w-full text-sm border-separate border-spacing-0 min-w-[1040px]">
                             <thead className="bg-[#F9FAFB]">
                                 <tr>

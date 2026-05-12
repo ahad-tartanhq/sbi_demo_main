@@ -3,7 +3,8 @@
 import React from "react";
 import { useJourney } from "@/app/context/JourneyContext";
 import { PiggyBank, Car, Bell, FileText, X, GraduationCap, Sparkles } from "lucide-react";
-import ProductMarketplaceDashboard, { openPersonalLoanJourneyInNewTab } from "@/app/components/shared/ProductMarketplaceDashboard";
+import FinAgentPortalView, { type FinAgentPortalUserData } from "@/app/components/employee/FinAgentPortalView";
+import ProductMarketplaceDashboard from "@/app/components/shared/ProductMarketplaceDashboard";
 import SmartDocumentCollectorModal from "@/app/components/shared/SmartDocumentCollectorModal";
 import { cn } from "@/lib/utils";
 import { getCurrentEmployeeIdFromJourney, getBreOffersForEmployee, getNudge, clearNudge, getEmployeeOfferNotification, clearEmployeeOfferNotification, getRmNudgeEventsForEmployee, markRmNudgeEventRead, type EmployeeOfferProfile, type NudgePayload, type RmNudgeEvent } from "@/lib/hrmsSync";
@@ -142,6 +143,31 @@ export default function EmployeePortalContent({ activePage, onNavigate, currentE
             onStartSalaryJourney();
         }
     }, [employeeIdForDashboard, onContinueHubJourney, onStartSalaryJourney]);
+
+    const finAgentUserData = React.useMemo((): FinAgentPortalUserData => {
+        const fd = formData;
+        const emp = currentEmployee;
+        const parseSalary = (raw: string | undefined) => {
+            if (!raw) return 850000;
+            const n = parseInt(String(raw).replace(/\D/g, ""), 10);
+            return Number.isFinite(n) && n > 0 ? n : 850000;
+        };
+        const digits = String(fd?.aadhaarNumber ?? "").replace(/\D/g, "");
+        const aadhaarMasked = digits.length >= 4 ? `XXXX XXXX ${digits.slice(-4)}` : "XXXX XXXX 4567";
+        return {
+            name: emp?.name?.trim() || fd?.name || "Rahul Sharma",
+            company: fd?.companyName || "Tech Corp India",
+            employeeId: emp?.id || fd?.employeeId || "EMP12345",
+            salary: parseSalary(emp?.income ?? fd?.annualIncome ?? fd?.monthlySalary),
+            tenure: 3.5,
+            email: emp?.email || fd?.email || "rahul.sharma@techcorp.in",
+            phone: emp?.phone || fd?.mobileNumber || "+91 98765 43210",
+            pan: fd?.pan || "ABCDE1234F",
+            address: fd?.currentAddress || "123, MG Road, Bangalore - 560001",
+            aadhaar: aadhaarMasked,
+            dob: fd?.dob || "15/08/1992",
+        };
+    }, [currentEmployee, formData]);
 
     if (activePage === "dashboard") {
         const employeeId = employeeIdForDashboard;
@@ -347,71 +373,7 @@ export default function EmployeePortalContent({ activePage, onNavigate, currentE
     }
 
     if (activePage === "finagent") {
-        const pref = currentEmployee
-            ? {
-                employeeId: currentEmployee.id,
-                name: currentEmployee.name,
-                email: currentEmployee.email,
-                phone: currentEmployee.phone,
-                mobileNumber: currentEmployee.phone,
-            }
-            : undefined;
-
-        return (
-            <div className="max-w-2xl">
-                <h1 className="text-2xl font-bold text-[#111827]">FinAgent</h1>
-                <p className="text-sm text-[#6B7280] mt-1 mb-6">AI-powered financial assistant</p>
-                <div className="rounded-xl border border-[#E8EAED] bg-white p-8 space-y-6">
-                    <div className="text-center">
-                        <PiggyBank className="w-12 h-12 text-dashboard-primary mx-auto mb-4" />
-                        <p className="text-[#6B7280] mb-2">Get instant answers about your salary account, offers, and more.</p>
-                    </div>
-
-                    <div className="space-y-4 pt-2 border-t border-[#E8EAED]">
-                        <div className="rounded-lg border border-[#E8EAED] bg-[#FAFBFC] p-5 text-center">
-                            <p className="text-sm font-semibold text-[#111827] mb-1">Personal Loan</p>
-                            <p className="text-sm text-[#6B7280] mb-4">Quick funds for your goals with State Bank of India personal loan solutions for eligible employees.</p>
-                            <button
-                                type="button"
-                                onClick={() => (pref ? openPersonalLoanJourneyInNewTab(pref) : openPersonalLoanJourneyInNewTab())}
-                                className="h-12 px-6 bg-dashboard-primary text-white font-semibold rounded-xl hover:opacity-90 w-full sm:w-auto"
-                            >
-                                Apply for Personal Loan
-                            </button>
-                        </div>
-                        <div className="rounded-lg border border-[#E8EAED] bg-[#FAFBFC] p-5 text-center">
-                            <Car className="w-10 h-10 text-dashboard-primary mx-auto mb-2" />
-                            <p className="text-sm font-semibold text-[#111827] mb-1">Auto Loan</p>
-                            <p className="text-sm text-[#6B7280] mb-4">Finance a new or pre-owned vehicle with structured auto loan options (demo flow).</p>
-                            <button
-                                type="button"
-                                onClick={() => (pref ? openEmployeeLoanJourneyInNewTab("auto-loan", pref) : openEmployeeLoanJourneyInNewTab("auto-loan"))}
-                                className="h-12 px-6 bg-dashboard-primary text-white font-semibold rounded-xl hover:opacity-90 w-full sm:w-auto"
-                            >
-                                Apply for Auto Loan
-                            </button>
-                        </div>
-                        <div className="rounded-lg border border-[#E8EAED] bg-[#FAFBFC] p-5 text-center">
-                            <GraduationCap className="w-10 h-10 text-dashboard-primary mx-auto mb-2" />
-                            <p className="text-sm font-semibold text-[#111827] mb-1">Education Loan</p>
-                            <p className="text-sm text-[#6B7280] mb-4">Support higher education expenses with education loan journey (demo flow).</p>
-                            <button
-                                type="button"
-                                onClick={() => (pref ? openEmployeeLoanJourneyInNewTab("education-loan", pref) : openEmployeeLoanJourneyInNewTab("education-loan"))}
-                                className="h-12 px-6 bg-dashboard-primary text-white font-semibold rounded-xl hover:opacity-90 w-full sm:w-auto"
-                            >
-                                Apply for Education Loan
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="pt-6 border-t border-[#E8EAED] flex items-center justify-center gap-6">
-                        <button type="button" onClick={() => setShowTerms(true)} className="text-xs text-[#6B7280] hover:text-dashboard-primary transition-colors">Terms & Conditions</button>
-                        <button type="button" onClick={() => setShowPrivacy(true)} className="text-xs text-[#6B7280] hover:text-dashboard-primary transition-colors">Privacy Policy</button>
-                    </div>
-                </div>
-            </div>
-        );
+        return <FinAgentPortalView userData={finAgentUserData} />;
     }
 
     if (activePage === "orders") {
