@@ -71,6 +71,7 @@ export default function JourneyResumePage() {
 
       const journeyUi = {
         ntbRmConversational: invite.journeyType === "ntb" && invite.inviteEntry === "rm-portal",
+        ntbFinAgentEmployeeChat: invite.journeyType === "ntb" && invite.inviteEntry === "employee-finagent-chat",
       };
       startJourney(invite.journeyType, prefilled, invite.startStepId, loanBundle, journeyUi);
       setStarted(true);

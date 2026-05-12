@@ -6,6 +6,7 @@
     "dev": "next dev --webpack -H 127.0.0.1",
     "build": "next build --webpack",
     "start": "npm run build && next start",
+    "rebuild:deploy": "sh -c 'lsof -ti :3000 2>/dev/null | xargs kill -9 2>/dev/null; PORT=3000 npm start'",
     "start:server": "next start",
     "lint": "eslint"
   },
@@ -14,7 +15,7 @@
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-checkbox": "^1.1.2",
     "@radix-ui/react-dialog": "^1.1.2",
-    "@radix-ui/react-label": "^2.1.7",
+    "@radix-ui/react-label": "^1.2.7",
     "@radix-ui/react-progress": "^1.1.7",
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-slot": "^1.2.3",

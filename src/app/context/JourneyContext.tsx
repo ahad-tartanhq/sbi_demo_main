@@ -67,9 +67,9 @@ interface JourneyState {
     prefilledData?: Record<string, any>,
     startStepId?: string,
     loanResumeBundle?: LoanJourneyResumeBundle | null,
-    journeyUi?: { ntbRmConversational?: boolean }
+    journeyUi?: { ntbRmConversational?: boolean; ntbFinAgentEmployeeChat?: boolean }
   ) => void;
-  /** True when NTB was launched from RM portal invite (conversational + task rail layout). */
+  /** True when NTB uses conversational shell (RM invite entry and/or Employee FinAgent chat launch). */
   ntbRmConversationalUi: boolean;
   showModeSelection: boolean;
   pendingInviteData: { journeyType: JourneyType; prefilledData: Record<string, any> } | null;
@@ -809,7 +809,7 @@ export const JourneyProvider = ({ children }: { children: ReactNode }) => {
       prefilled?: Record<string, any>,
       startStepId?: string,
       loanResumeBundle?: LoanJourneyResumeBundle | null,
-      journeyUi?: { ntbRmConversational?: boolean }
+      journeyUi?: { ntbRmConversational?: boolean; ntbFinAgentEmployeeChat?: boolean }
     ) => {
     const empId = prefilled?.employeeId || formData.employeeId;
     
@@ -958,10 +958,13 @@ export const JourneyProvider = ({ children }: { children: ReactNode }) => {
       localStorage.setItem(`${LOCAL_STORAGE_PREFIX}changedFields`, JSON.stringify([]));
       localStorage.setItem(`${LOCAL_STORAGE_PREFIX}prefilledData`, JSON.stringify(prefilled || {}));
     }
-    const rmConvUi = Boolean(journeyUi?.ntbRmConversational) && finalType === "ntb";
-    setNtbRmConversationalUi(rmConvUi);
+    const rmConvUi =
+      Boolean(journeyUi?.ntbRmConversational) ||
+      Boolean(journeyUi?.ntbFinAgentEmployeeChat);
+    const conversationalShell = rmConvUi && finalType === "ntb";
+    setNtbRmConversationalUi(conversationalShell);
     if (typeof window !== "undefined") {
-      if (rmConvUi) {
+      if (conversationalShell) {
         localStorage.setItem(`${LOCAL_STORAGE_PREFIX}ntbRmConversational`, "1");
       } else {
         localStorage.removeItem(`${LOCAL_STORAGE_PREFIX}ntbRmConversational`);
